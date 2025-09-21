@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gold's Gym Iloilo - Premium fitness center at Festive Walk Iloilo offering state-of-the-art equipment, certified trainers, and various membership plans.">
+    <meta name="keywords" content="Gold's Gym Iloilo, Gym in Festive Walk Iloilo, Fitness Iloilo, Gym Membership Iloilo">
+    <title>Gold's Gym Iloilo | Premium Fitness Center</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --gold: #FFD700;
+            --gold-dark: #FFB700;
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray-dark: #222222;
+            --gray-light: #F8F8F8;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .bg-black {
+            background-color: var(--black);
+        }
+        
+        .bg-gold {
+            background-color: var(--gold);
+        }
+        
+        .text-gold {
+            color: var(--gold);
+        }
+        
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--black);
+            font-weight: 600;
+            border: none;
+        }
+        
+        .btn-gold:hover {
+            background-color: var(--gold-dark);
+            color: var(--black);
+        }
+        
+        .btn-outline-gold {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .btn-outline-gold:hover {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+        
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(0, 0, 0, 0.9) !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1075&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .trainer-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .trainer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+            border: 2px solid var(--gold);
+        }
+        
+        .membership-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .membership-card:hover {
+            transform: scale(1.03);
+            border: 2px solid var(--gold);
+        }
+        
+        .gallery-img {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-img {
+            max-height: 80vh;
+            object-fit: contain;
+        }
+        
+        .social-icon {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .schedule-table {
+            background-color: var(--white);
+        }
+        
+        .schedule-table th {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+        
+        .schedule-table tr:nth-child(even) {
+            background-color: var(--gray-light);
+        }
+        
+        .nav-link {
+            color: var(--white);
+            font-weight: 500;
+            position: relative;
+            margin: 0 10px;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .navbar-toggler {
+            border-color: var(--gold);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 215, 0, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 50px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--gold);
+            bottom: -10px;
+            left: 25%;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 80vh;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .trainer-card, .membership-card {
+                margin-bottom: 20px;
+            }
+            
+            .schedule-table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <h2 class="text-gold fw-bold mb-0">GOLD'S GYM <span class="text-white">ILOILO</span></h2>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#classes">Classes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#trainers">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#membership">Membership</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h1 class="hero-title display-3 fw-bold mb-4">GOLD'S GYM ILOILO <br><span class="text-gold">YOUR FITNESS JOURNEY STARTS HERE</span></h1>
+                    <p class="lead mb-5">Located at Festive Walk, Mandurriao – Open 6 AM to 10 PM Weekdays</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#membership" class="btn btn-gold btn-lg px-4 py-2">View Memberships</a>
+                        <a href="#" class="btn btn-outline-gold btn-lg px-4 py-2" data-bs-toggle="modal" data-bs-target="#trialModal">Book Free Trial</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container py-5">
+            <h2 class="text-center section-title fw-bold" data-aos="fade-up">ABOUT US</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Gold's Gym Iloilo" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h3 class="fw-bold mb-4">PREMIUM FITNESS EXPERIENCE IN ILOILO</h3>
+                    <p class="mb-4">Gold's Gym Iloilo is the premier fitness destination in the city, offering state-of-the-art facilities and expert guidance to help you achieve your fitness goals. Located at the vibrant Festive Walk in Mandurriao, we provide a motivating environment for all fitness levels.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> State-of-the-art Gym80 Equipment</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> Certified and Experienced Trainers</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> Diverse Group Classes for All Levels</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> Personalized Training Programs</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> Spacious and Clean Facilities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Schedule Section -->
+    <section id="classes" class="py-5 bg-light">
+        <div class="container py-5">
+            <h2 class="text-center section-title fw-bold" data-aos="fade-up">CLASS SCHEDULE</h2>
+            <p class="text-center mb-5" data-aos="fade-up">Schedule updated weekly. Join our exciting classes led by professional trainers.</p>
+            
+            <div class="table-responsive" data-aos="fade-up">
+                <table class="table schedule-table table-hover shadow">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Class Name</th>
+                            <th>Trainer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>7:00 AM - 8:00 AM</td>
+                            <td>HIIT Burn</td>
+                            <td>Coach Sarah</td>
+                        </tr>
+                        <tr>
+                            <td>Monday</td>
+                            <td>6:00 PM - 7:00 PM</td>
+                            <td>Power Yoga</td>
+                            <td>Coach Mia</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>7:30 AM - 8:30 AM</td>
+                            <td>Spin Class</td>
+                            <td>Coach Mark</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>5:30 PM - 6:30 PM</td>
+                            <td>Strength Training</td>
+                            <td>Coach John</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>8:00 AM - 9:00 AM</td>
+                            <td>Zumba</td>
+                            <td>Coach Lisa</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>6:00 PM - 7:00 PM</td>
+                            <td>Boxing Fundamentals</td>
+                            <td>Coach Alex</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>7:00 AM - 8:00 AM</td>
+                            <td>Pilates</td>
+                            <td>Coach Mia</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>5:30 PM - 6:30 PM</td>
+                            <td>CrossFit</td>
+                            <td>Coach John</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>7:30 AM - 8:30 AM</td>
+                            <td>Bootcamp</td>
+                            <td>Coach Sarah</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>6:00 PM - 7:00 PM</td>
+                            <td>Yoga Flow</td>
+                            <td>Coach Lisa</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>9:00 AM - 10:00 AM</td>
+                            <td>Family Fitness</td>
+                            <td>Coach Mark</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>9:00 AM - 10:00 AM</td>
+                            <td>Recovery Stretch</td>
+                            <td>Coach Mia</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="py-5 bg-black text-white">
+        <div class="container py-5">
+            <h2 class="text-center section-title fw-bold" data-aos="fade-up">OUR TRAINERS</h2>
+            <p class="text-center mb-5" data-aos="fade-up">Meet our team of certified fitness professionals dedicated to your success.</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="trainer-card bg-dark rounded p-4 text-center h-100">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Coach John" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                        <h4 class="text-gold">JOHN CARTER</h4>
+                        <p class="text-muted">Strength & Conditioning</p>
+                        <p>NASM Certified with 10+ years experience in athletic training and bodybuilding.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="trainer-card bg-dark rounded p-4 text-center h-100">
+                        <img src="https://images.unsplash.com/photo-1540206276207-3af25c08abc4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Coach Sarah" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                        <h4 class="text-gold">SARAH JOHNSON</h4>
+                        <p class="text-muted">HIIT & Functional Training</p>
+                        <p>ACE Certified specializing in high-intensity interval training and weight loss programs.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="trainer-card bg-dark rounded p-4 text-center h-100">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c955b0d596d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Coach Mia" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                        <h4 class="text-gold">MIA WONG</h4>
+                        <p class="text-muted">Yoga & Pilates</p>
+                        <p>RYT 500 Certified yoga instructor with expertise in mindfulness and flexibility training.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="trainer-card bg-dark rounded p-4 text-center h-100">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1120&q=80" alt="Coach Mark" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                        <h4 class="text-gold">MARK DELA CRUZ</h4>
+                        <p class="text-muted">Boxing & MMA</p>
+                        <p>Former professional boxer with 15+ years experience in combat sports training.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Plans Section -->
+    <section id="membership" class="py-5">
+        <div class="container py-5">
+            <h2 class="text-center section-title fw-bold" data-aos="fade-up">MEMBERSHIP PLANS</h2>
+            <p class="text-center mb-5" data-aos="fade-up">Choose the plan that fits your fitness journey. All plans include access to all facilities and group classes.</p>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="membership-card bg-black text-white rounded p-4 h-100 text-center">
+                        <h3 class="text-gold">BASIC</h3>
+                        <h2 class="my-4">₱2,500<span class="fs-6 text-muted">/month</span></h2>
+                        <ul class="list-unstyled mb-4">
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> Gym Access</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> Group Classes</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> Locker Room</li>
+                            <li class="py-2"><i class="fas fa-times text-secondary me-2"></i> Personal Training</li>
+                            <li class="py-2"><i class="fas fa-times text-secondary me-2"></i> Nutrition Plan</li>
+                        </ul>
+                        <a href="#" class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#signupModal">SIGN UP</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="membership-card bg-black text-white rounded p-4 h-100 text-center position-relative" style="border: 2px solid var(--gold);">
+                        <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-gold text-black">POPULAR</span>
+                        <h3 class="text-gold">PRO</h3>
+                        <h2 class="my-4">₱6,500<span class="fs-6 text-muted">/3 months</span></h2>
+                        <ul class="list-unstyled mb-4">
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> All Basic Benefits</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> 2 Personal Training Sessions</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> Basic Nutrition Plan</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> Progress Tracking</li>
+                            <li class="py-2"><i class="fas fa-times text-secondary me-2"></i> Unlimited Classes</li>
+                        </ul>
+                        <a href="#" class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#signupModal">SIGN UP</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="membership-card bg-black text-white rounded p-4 h-100 text-center">
+                        <h3 class="text-gold">ELITE</h3>
+                        <h2 class="my-4">₱20,000<span class="fs-6 text-muted">/year</span></h2>
+                        <ul class="list-unstyled mb-4">
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> All Pro Benefits</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> Unlimited Personal Training</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> Customized Nutrition Plan</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> 24/7 Gym Access</li>
+                            <li class="py-2"><i class="fas fa-check text-gold me-2"></i> Exclusive Classes</li>
+                        </ul>
+                        <a href="#" class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#signupModal">SIGN UP</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyalty & Rewards Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Loyalty Program" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h2 class="section-title fw-bold">LOYALTY & REWARDS</h2>
+                    <p class="mb-4">Our QR-based membership points system rewards your dedication to fitness. Earn points for every workout, class attendance, and achievement milestones.</p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3"><i class="fas fa-qrcode text-gold me-2"></i> <strong>Scan to Earn:</strong> Check-in with your unique QR code to accumulate points</li>
+                        <li class="mb-3"><i class="fas fa-trophy text-gold me-2"></i> <strong>Redeem Rewards:</strong> Exchange points for free personal training sessions, merchandise, or membership extensions</li>
+                        <li class="mb-3"><i class="fas fa-users text-gold me-2"></i> <strong>Referral Bonus:</strong> Get bonus points for bringing friends to join Gold's Gym</li>
+                    </ul>
+                    <button class="btn btn-outline-dark">Check Your Points</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <h2 class="text-center section-title fw-bold" data-aos="fade-up">GALLERY</h2>
+            <p class="text-center mb-5" data-aos="fade-up">Take a look at our world-class facilities and energetic community.</p>
+            
+            <div class="row g-3">
+                <div class="col-md-4 col-6" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Gym Facility" class="img-fluid gallery-img rounded" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="showImage(this.src)">
+                </div>
+                <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Personal Training" class="img-fluid gallery-img rounded" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="showImage(this.src)">
+                </div>
+                <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1075&q=80" alt="Weight Area" class="img-fluid gallery-img rounded" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="showImage(this.src)">
+                </div>
+                <div class="col-md-4 col-6" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Cardio Area" class="img-fluid gallery-img rounded" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="showImage(this.src)">
+                </div>
+                <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c955b0d596d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Yoga Class" class="img-fluid gallery-img rounded" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="showImage(this.src)">
+                </div>
+                <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Group Class" class="img-fluid gallery-img rounded" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="showImage(this.src)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="py-5 bg-black text-white">
+        <div class="container py-5">
+            <h2 class="text-center section-title fw-bold" data-aos="fade-up">CONTACT & LOCATION</h2>
+            
+            <div class="row mt-5">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h3 class="text-gold mb-4">GET IN TOUCH</h3>
+                    <div class="mb-4">
+                        <h5><i class="fas fa-map-marker-alt text-gold me-3"></i> ADDRESS</h5>
+                        <p>Festive Walk, Saint Honore Business Park, Mandurriao, Iloilo City</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5><i class="fas fa-phone-alt text-gold me-3"></i> PHONE</h5>
+                        <p>0953-107-6682</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5><i class="fas fa-envelope text-gold me-3"></i> EMAIL</h5>
+                        <p>info@goldsgymiloilo.com</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5><i class="fas fa-clock text-gold me-3"></i> OPERATING HOURS</h5>
+                        <p>Monday - Friday: 6:00 AM - 10:00 PM<br>
+                        Saturday - Sunday: 8:00 AM - 8:00 PM</p>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">FOLLOW US</h5>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3920.073693510294!2d122.55810931526039!3d10.7206331923422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33aee530c5822a0d%3A0x5e2e5a5a5a5a5a5a!2sFestive%20Walk%20Mall!5e0!3m2!1sen!2sph!4v1620000000000!5m2!1sen!2sph" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-black text-gold">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h3 class="fw-bold">GOLD'S GYM <span class="text-white">ILOILO</span></h3>
+                    <p class="small mb-0">Premium Fitness Experience in the Heart of Iloilo City</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#home" class="text-gold">Home</a></li>
+                        <li class="list-inline-item"><a href="#about" class="text-gold">About</a></li>
+                        <li class="list-inline-item"><a href="#membership" class="text-gold">Membership</a></li>
+                        <li class="list-inline-item"><a href="#contact" class="text-gold">Contact</a></li>
+                    </ul>
+                    <p class="small mt-2 mb-0">&copy; <span id="currentYear"></span> Gold's Gym Iloilo. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Free Trial Modal -->
+    <div class="modal fade" id="trialModal" tabindex="-1" aria-labelledby="trialModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-black text-white">
+                    <h5 class="modal-title" id="trialModalLabel">BOOK YOUR FREE TRIAL</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="trialForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="date" class="form-label">Preferred Trial Date</label>
+                            <input type="date" class="form-control" id="date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="time" class="form-label">Preferred Time</label>
+                            <select class="form-select" id="time" required>
+                                <option value="" selected disabled>Select time</option>
+                                <option value="6:00 AM">6:00 AM</option>
+                                <option value="8:00 AM">8:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="2:00 PM">2:00 PM</option>
+                                <option value="4:00 PM">4:00 PM</option>
+                                <option value="6:00 PM">6:00 PM</option>
+                                <option value="8:00 PM">8:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#" class="text-gold">Terms and Conditions</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-100">SUBMIT REQUEST</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-black text-white">
+                    <h5 class="modal-title" id="signupModalLabel">MEMBERSHIP SIGN UP</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="signupEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPhone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="signupPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="membershipType" class="form-label">Membership Type</label>
+                            <select class="form-select" id="membershipType" required>
+                                <option value="" selected disabled>Select membership</option>
+                                <option value="Basic">Basic (1 Month) -  ₱2,500</option>
+                                <option value="Pro">Pro (3 Months) - ₱6,500</option>
+                                <option value="Elite">Elite (1 Year) -  ₱20,000</option>
+                            </select>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="signupTerms" required>
+                            <label class="form-check-label" for="signupTerms">
+                                I agree to the <a href="#" class="text-gold">Membership Agreement</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-100">PROCEED TO PAYMENT</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-black">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImage" src="" alt="" class="img-fluid modal-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Update copyright year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Sticky navbar on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                }
+            });
+        });
+        
+        // Form validation for trial form
+        const trialForm = document.getElementById('trialForm');
+        if (trialForm) {
+            trialForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+                const terms = document.getElementById('terms').checked;
+                
+                if (!name || !email || !phone || !date || !time || !terms) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                // Here you would typically send the form data to a server
+                alert('Thank you for your trial request! We will contact you shortly to confirm your booking.');
+                
+                // Close modal and reset form
+                const modal = bootstrap.Modal.getInstance(document.getElementById('trialModal'));
+                modal.hide();
+                trialForm.reset();
+            });
+        }
+        
+        // Form validation for signup form
+        const signupForm = document.getElementById('signupForm');
+        if (signupForm) {
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const phone = document.getElementById('signupPhone').value;
+                const membership = document.getElementById('membershipType').value;
+                const terms = document.getElementById('signupTerms').checked;
+                
+                if (!name || !email || !phone || !membership || !terms) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                // Here you would typically send the form data to a server
+                alert('Thank you for your membership request! We will contact you shortly to complete your registration.');
+                
+                // Close modal and reset form
+                const modal = bootstrap.Modal.getInstance(document.getElementById('signupModal'));
+                modal.hide();
+                signupForm.reset();
+            });
+        }
+        
+        // Gallery modal image display
+        function showImage(src) {
+            document.getElementById('modalImage').src = src;
+        }
+    </script>
+</body>
+</html>
